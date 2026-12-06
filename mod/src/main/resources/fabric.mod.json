@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "rzclient",
+  "version": "0.1.0+${mc}",
+  "name": "RzClient",
+  "description": "HUD y menu de modulos",
+  "icon": "assets/rzclient/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.rzclient.RzClient"] },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${mc}",
+    "java": ">=${java}",
+    "fabric-api": "*"
+  }
+}

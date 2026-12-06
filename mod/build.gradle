@@ -1,0 +1,28 @@
+plugins { id 'fabric-loom' version '1.9.2' }
+
+def mc = (findProperty('mc') ?: '1.21.1') as String
+def fila = file('../versiones.txt').readLines()
+        .collect { it.trim().split(/\s+/) }
+        .find { it[0] == mc }
+if (fila == null) throw new GradleException("Version no soportada: $mc")
+
+version = mc
+base { archivesName = 'rzclient' }
+
+dependencies {
+    minecraft "com.mojang:minecraft:$mc"
+    mappings "net.fabricmc:yarn:${fila[1]}:v2"
+    modImplementation 'net.fabricmc:fabric-loader:0.16.10'
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fila[2]}"
+}
+
+processResources {
+    def datos = [mc: mc, java: fila[3]]
+    inputs.properties(datos)
+    filesMatching('fabric.mod.json') { expand datos }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = fila[3] as int
+    options.encoding = 'UTF-8'
+}
